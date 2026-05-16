@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Canvas Data Exporter",
+  "version": "1.0.0",
+  "description": "Fetch and download all your Canvas LMS data — courses, pages, assignments, files",
+  "permissions": ["activeTab", "cookies", "downloads", "tabs", "notifications", "alarms", "sidePanel", "offscreen"],
+  "host_permissions": ["https://*.instructure.com/*", "https://canvas.*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Canvas Data Exporter"
+  },
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+  "web_accessible_resources": [{
+    "resources": ["mcp/server.py", "mcp/setup.sh", "mcp/setup.ps1"],
+    "matches": ["<all_urls>"]
+  }],
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title></head>
+<body>
+<p>Right-click each canvas below and "Save image as" to create the icon PNGs.</p>
+<div>
+  <h3>48x48</h3>
+  <canvas id="c48" width="48" height="48"></canvas>
+  <h3>128x128</h3>
+  <canvas id="c128" width="128" height="128"></canvas>
+</div>
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = canvas.width;
+  ctx.fillStyle = '#e94560';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.18);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold ' + (s * 0.45) + 'px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('CE', s/2, s/2 + s*0.02);
+}
+drawIcon(document.getElementById('c48'));
+drawIcon(document.getElementById('c128'));
+</script>
+</body>
+</html>
